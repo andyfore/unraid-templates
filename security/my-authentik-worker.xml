@@ -10,7 +10,7 @@
   <Project>https://goauthentik.io</Project>
   <Overview>The Authentik worker container processes background jobs, scheduled tasks, and asynchronous operations for the server. It handles actions such as sending emails, running LDAP/SCIM syncs, processing login events, and managing provisioning.</Overview>
   <Category>Network:Management Security: Tools:Utilities</Category>
-  <TemplateURL>https://raw.githubusercontent.com/andyfore/unraid-templates/refs/heads/main/authentik-worker.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/andyfore/unraid-templates/refs/heads/main/security/my-authentik-worker.xml</TemplateURL>
   <Icon>https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/authentik.png</Icon>
   <ExtraParams>--user root</ExtraParams>
   <PostArgs>worker</PostArgs>
