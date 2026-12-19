@@ -11,7 +11,7 @@
   <Overview>Authentik is an open-source Identity Provider (IdP) focused on flexibility, security, and ease of integration. The server container runs the core web application and API, handling authentication flows, admin dashboard, and user portal. It connects to the worker container for background jobs and tasks.</Overview>
   <Category>Network:Management Security: Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:9000]</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/zuerrex/unraid-templates/refs/heads/main/my-authentik-server.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/andyfore/unraid-templates/refs/heads/main/security/my-authentik-server.xml</TemplateURL>
   <Icon>https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/authentik.png</Icon>
   <PostArgs>server</PostArgs>
   <Requires>The server runs alongside the worker and connects to the same PostgreSQL (16 and above) and Redis instances. It depends on PostgreSQL and Redis, install them first. To start the initial setup, navigate to http://IP:9000/if/flow/initial-setup/ or https://FQDN/if/flow/initial-setup/</Requires>
