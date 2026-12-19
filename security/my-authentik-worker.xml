@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>authentik-worker</Name>
+  <Repository>ghcr.io/goauthentik/server:2026.11.1</Repository>
+  <Registry>https://github.com/goauthentik/authentik</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/goauthentik/authentik/issues</Support>
+  <Project>https://goauthentik.io</Project>
+  <Overview>The Authentik worker container processes background jobs, scheduled tasks, and asynchronous operations for the server. It handles actions such as sending emails, running LDAP/SCIM syncs, processing login events, and managing provisioning.</Overview>
+  <Category>Network:Management Security: Tools:Utilities</Category>
+  <TemplateURL>https://raw.githubusercontent.com/andyfore/unraid-templates/refs/heads/main/authentik-worker.xml</TemplateURL>
+  <Icon>https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/authentik.png</Icon>
+  <ExtraParams>--user root</ExtraParams>
+  <PostArgs>worker</PostArgs>
+  <Requires>The worker runs alongside the server and connects to the same PostgreSQL (16 and above) and Redis instances. It depends on PostgreSQL and Redis, install them first.&#xD;
+&#xD;
+Running as non-root&#xD;
+If you remove --user root from Extra Parameters, you must ensure file/share permissions are handled manually so the worker can read/write any mapped paths.&#xD;
+&#xD;
+Docker socket options (choose ONE):&#xD;
+1- Direct socket (easiest, least safe):&#xD;
+Map /var/run/docker.sock and set the socket path in the template. This gives Authentik broad Docker control - use only in trusted environments.&#xD;
+2- Socket-proxy:&#xD;
+Point Authentik&#x2019;s Outpost Integration to your proxy and enable only the endpoints needed for outpost lifecycle:&#xD;
+IMAGES=1, CONTAINERS=1, POST=1, INFO=1, VERSION=1&#xD;
+Type: Docker Service-Connection, URL: http://socket-proxy:2375, Local: toggled off&#xD;
+3- No socket (recommended):&#xD;
+Don&#x2019;t expose Docker Socket at all. Manage outposts manually from Authentik (create/update/remove them yourself).</Requires>
+  <Config Name="Secret Key" Target="AUTHENTIK_SECRET_KEY" Default="" Mode="" Description="Cryptographic key for Authentik." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="PostgreSQL Host" Target="AUTHENTIK_POSTGRESQL__HOST" Default="postgresql16" Mode="" Description="Host/IP of the PostgreSQL database." Type="Variable" Display="always" Required="true" Mask="false">postgresql</Config>
+  <Config Name="PostgreSQL User" Target="AUTHENTIK_POSTGRESQL__USER" Default="postgres" Mode="" Description="Username for PostgreSQL access." Type="Variable" Display="always" Required="true" Mask="false">postgres</Config>
+  <Config Name="PostgreSQL Database Name" Target="AUTHENTIK_POSTGRESQL__NAME" Default="authentik" Mode="" Description="Name of the PostgreSQL database." Type="Variable" Display="always" Required="true" Mask="false">authentik</Config>
+  <Config Name="PostgreSQL Password" Target="AUTHENTIK_POSTGRESQL__PASSWORD" Default="" Mode="" Description="Password for the PostgreSQL user." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Docker Socket Volume" Target="/var/run/docker.sock" Default="" Mode="rw" Description="Mounts Docker socket for container management." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Media Volume" Target="/media" Default="/mnt/user/appdata/authentik/media" Mode="rw" Description="Stores uploaded media and assets." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/authentik/media</Config>
+  <Config Name="Certificates Volume" Target="/certs" Default="/mnt/user/appdata/authentik/certs" Mode="rw" Description="Stores SSL/TLS certificates." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/authentik/certs</Config>
+  <Config Name="Custom Templates Volume" Target="/templates" Default="/mnt/user/appdata/authentik/templates" Mode="rw" Description="Stores custom Authentik templates." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/authentik/templates</Config>
+  <Config Name="Enable Error Reporting" Target="AUTHENTIK_ERROR_REPORTING__ENABLED" Default="true" Mode="" Description="Enable/disable sending error reports (true/false)." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Email Host" Target="AUTHENTIK_EMAIL__HOST" Default="smtp.gmail.com" Mode="" Description="SMTP server hostname." Type="Variable" Display="always" Required="false" Mask="false">smtp.gmail.com</Config>
+  <Config Name="Email Port" Target="AUTHENTIK_EMAIL__PORT" Default="587" Mode="" Description="SMTP server port." Type="Variable" Display="always" Required="false" Mask="false">587</Config>
+  <Config Name="Email Username" Target="AUTHENTIK_EMAIL__USERNAME" Default="example@localhost" Mode="" Description="SMTP account username." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Email Password" Target="AUTHENTIK_EMAIL__PASSWORD" Default="" Mode="" Description="For Gmail, visit&#13;&#10;https://myaccount.google.com/apppasswords" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Email Use TLS" Target="AUTHENTIK_EMAIL__USE_TLS" Default="true" Mode="" Description="Enable TLS for SMTP (true/false)." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Email Use SSL" Target="AUTHENTIK_EMAIL__USE_SSL" Default="false" Mode="" Description="Enable SSL for SMTP (true/false)." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="Email Timeout" Target="AUTHENTIK_EMAIL__TIMEOUT" Default="10" Mode="" Description="SMTP timeout in seconds." Type="Variable" Display="always" Required="false" Mask="false">10</Config>
+  <Config Name="Email From Address" Target="AUTHENTIK_EMAIL__FROM" Default="authintik@localhost" Mode="" Description="Default &#x201C;From&#x201D; email address." Type="Variable" Display="always" Required="false" Mask="false"/>
+</Container>
